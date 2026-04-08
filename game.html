@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(#ff9a9e, #fad0c4);
+  text-align: center;
+  font-family: Arial;
+}
+
+h1 {
+  color: white;
+}
+
+#score {
+  font-size: 20px;
+  color: white;
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  animation: fall 4s linear;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10%); }
+  to { transform: translateY(100vh); }
+}
+
+#endMessage {
+  font-size: 30px;
+  color: white;
+  margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Catch the Hearts 💖</h1>
+<div id="score">Score: 0</div>
+<div id="endMessage"></div>
+
+<script>
+
+let score = 0;
+
+// create hearts
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.classList.add("heart");
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+
+  document.body.appendChild(heart);
+
+  heart.onclick = () => {
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+    heart.remove();
+  };
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}
+
+// game loop
+let game = setInterval(createHeart, 500);
+
+// end game after 15 sec
+setTimeout(() => {
+  clearInterval(game);
+  document.getElementById("endMessage").innerHTML =
+    "You caught my heart too 💘";
+}, 15000);
+
+</script>
+
+</body>
+</html>
